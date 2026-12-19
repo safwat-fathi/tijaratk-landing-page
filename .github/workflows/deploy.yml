@@ -43,4 +43,5 @@ jobs:
             git pull origin main
             pnpm install --frozen-lockfile
             pnpm run build
-            pm2 restart landing-page || pm2 start "pnpm start" --name "landing-page"
+            pm2 startOrRestart ~/tijaratk-landing-page-pm2.config.cjs --update-env
+            pm2 save
