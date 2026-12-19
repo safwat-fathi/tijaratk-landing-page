@@ -1,9 +1,9 @@
 "use client";
 
-import Script from "next/script";
 import { SyntheticEvent, useRef, useState } from "react";
 
 import { Icon } from "@/lib/components/icons";
+import { TurnstileWidget } from "@/lib/components/TurnstileWidget";
 import type { Copy, Lang } from "@/lib/content";
 
 type FieldErrors = {
@@ -17,38 +17,19 @@ type AlertState = {
   text: string;
 } | null;
 
-type TurnstileApi = {
-  getResponse: () => string | undefined;
-  reset: () => void;
-};
-
 type ContactFormProps = {
   t: Copy;
   lang: Lang;
   turnstileSiteKey: string;
 };
 
-function getTurnstile(): TurnstileApi | undefined {
-  if (typeof window === "undefined") return undefined;
-  return (window as Window & { turnstile?: TurnstileApi }).turnstile;
-}
-
-function collectPayload(
-  form: HTMLFormElement,
-  turnstile: TurnstileApi | undefined,
-): Record<string, string> {
+function collectPayload(form: HTMLFormElement): Record<string, string> {
   const entries = new Map<string, string>();
   new FormData(form).forEach((value, key) => {
     if (typeof value === "string") {
       entries.set(key, value);
     }
   });
-
-  if (turnstile && !entries.get("cf-turnstile-response")) {
-    const token = turnstile.getResponse();
-    if (token) entries.set("cf-turnstile-response", token);
-  }
-
   return Object.fromEntries(entries);
 }
 
@@ -79,6 +60,7 @@ export function ContactForm({
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [alert, setAlert] = useState<AlertState>(null);
+  const [resetKey, setResetKey] = useState(0);
 
   async function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -89,17 +71,17 @@ export function ContactForm({
     setAlert(null);
     setSubmitting(true);
 
-    const turnstile = getTurnstile();
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(collectPayload(form, turnstile)),
+        body: JSON.stringify(collectPayload(form)),
       });
 
       if (res.ok) {
         setSubmitted(true);
         setAlert({ tone: "success", title: t.sentTitle, text: t.sentText });
+        setResetKey((k) => k + 1);
         return;
       }
 
@@ -113,10 +95,10 @@ export function ContactForm({
       } else {
         setAlert({ tone: "danger", title: t.errTitle, text: t.errText });
       }
-      turnstile?.reset();
+      setResetKey((k) => k + 1);
     } catch {
       setAlert({ tone: "danger", title: t.errTitle, text: t.errText });
-      turnstile?.reset();
+      setResetKey((k) => k + 1);
     } finally {
       setSubmitting(false);
     }
@@ -124,10 +106,6 @@ export function ContactForm({
 
   return (
     <>
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        strategy="lazyOnload"
-      />
       <form
         ref={formRef}
         className="form"
@@ -243,12 +221,10 @@ export function ContactForm({
           </label>
         </div>
 
-        <div
-          className="cf-turnstile"
-          data-sitekey={turnstileSiteKey}
-          data-action="contact"
-          data-language={lang}
-          data-theme="auto"
+        <TurnstileWidget
+          siteKey={turnstileSiteKey}
+          lang={lang}
+          resetKey={resetKey}
         />
 
         <button

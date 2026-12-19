@@ -1,24 +1,25 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { track } from "@/lib/analytics";
 
 export function WhatsAppLink({
   href,
-  label,
   source,
+  children,
 }: Readonly<{
   href: string;
-  label: string;
   source: "contact" | "tools";
+  children: ReactNode;
 }>) {
   return (
     <a
+      className="wa"
       href={href}
-      dir="ltr"
-      style={{ unicodeBidi: "isolate" }}
       onClick={() => track("whatsapp_click", { tool: source })}
     >
-      {label}
+      {children}
     </a>
   );
 }
