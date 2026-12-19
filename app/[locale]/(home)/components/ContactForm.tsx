@@ -2,6 +2,7 @@
 
 import { SyntheticEvent, useRef, useState } from "react";
 
+import { FormAlert, type FormAlertState } from "@/lib/components/FormAlert";
 import { Icon } from "@/lib/components/icons";
 import { TurnstileWidget } from "@/lib/components/TurnstileWidget";
 import type { Copy, Lang } from "@/lib/content";
@@ -10,12 +11,6 @@ type FieldErrors = {
   name?: string;
   phone?: string;
 };
-
-type AlertState = {
-  tone: "success" | "danger";
-  title: string;
-  text: string;
-} | null;
 
 type ContactFormProps = {
   t: Copy;
@@ -59,7 +54,7 @@ export function ContactForm({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [alert, setAlert] = useState<AlertState>(null);
+  const [alert, setAlert] = useState<FormAlertState | null>(null);
   const [resetKey, setResetKey] = useState(0);
 
   async function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
@@ -238,19 +233,7 @@ export function ContactForm({
         </button>
       </form>
 
-      {alert && (
-        <div id="lead-alert">
-          <div
-            className={`by-alert by-alert--${alert.tone}`}
-            role={alert.tone === "danger" ? "alert" : "status"}
-          >
-            <div className="by-alert__body">
-              <span className="by-alert__title">{alert.title}</span>
-              {alert.text}
-            </div>
-          </div>
-        </div>
-      )}
+      <FormAlert id="lead-alert" alert={alert} />
     </>
   );
 }
