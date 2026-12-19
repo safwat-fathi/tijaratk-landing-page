@@ -1,10 +1,15 @@
-import "./globals.css";
+import "../globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Cairo, Inter } from "next/font/google";
 import { ReactNode } from "react";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
+
+export function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "ar" }];
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -30,7 +35,13 @@ export default function RootLayout({
 
   return (
     <html lang={locale} dir={dir} data-theme="light" translate="no">
-      <body className={`${inter.className} bg-base-200`}>{children}</body>
+      <body
+        className={`${inter.variable} ${cairo.variable} ${
+          locale === "ar" ? "font-arabic" : "font-latin"
+        } bg-base-200`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        latin: ["var(--font-inter)", "var(--font-cairo)", "sans-serif"],
+        arabic: ["var(--font-cairo)", "var(--font-inter)", "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

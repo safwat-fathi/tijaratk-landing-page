@@ -1,7 +1,7 @@
-import { CTA } from "@/app/(home)/components/CTA";
-import { Features } from "@/app/(home)/components/Features";
-import { Hero } from "@/app/(home)/components/Hero";
-import { HowItWorks } from "@/app/(home)/components/HowItWorks";
+import { CTA } from "@/app/[locale]/(home)/components/CTA";
+import { Features } from "@/app/[locale]/(home)/components/Features";
+import { Hero } from "@/app/[locale]/(home)/components/Hero";
+import { HowItWorks } from "@/app/[locale]/(home)/components/HowItWorks";
 import { Pricing } from "@/lib/components/Pricing";
 
 import { FinalCTA } from "./components/FinalCTA";
