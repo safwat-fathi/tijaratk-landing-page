@@ -1,0 +1,110 @@
+# Tijaratk (تجارتك) — Full Reference
+
+> Tijaratk is a tech partner for small and medium businesses: websites, mobile apps, online stores, business management systems, and WhatsApp & Facebook automation. Free discovery session.
+
+- Canonical Website (EN): https://tijaratk.com/
+- Canonical Website (AR): https://tijaratk.com/ar
+- Concise Index: https://tijaratk.com/llms.txt (also at https://tijaratk.com/llm.txt)
+- Sitemap: https://tijaratk.com/sitemap.xml
+- WhatsApp: +201037007345 (https://wa.me/201037007345)
+- Contact Form: https://tijaratk.com/#contact (AR: https://tijaratk.com/ar#contact)
+- Region & Languages: MENA; Arabic (`ar`) and English (`en`).
+
+---
+
+## 1. About Tijaratk
+
+Tijaratk is a tech partner for small and medium businesses. We design and build websites, mobile apps, online stores and business management systems, and automate customer conversations on WhatsApp and Facebook.
+
+We start by understanding your business before writing any code, deliver in short stages you can try, and stay with you after launch.
+
+Key commitments:
+- Free discovery session
+- Written offer with scope, price, and timeline
+- Delivery in short stages you can test
+- Post-launch support and ongoing maintenance
+
+---
+
+## 2. Services
+
+### Websites and Web Platforms
+Fast, secure company websites and platforms, ready for search engines.
+Tags: Company site, Dashboard.
+
+### Mobile Apps
+iOS and Android apps with a smooth experience that brings you closer to customers.
+Tags: iOS, Android.
+
+### Online Stores
+A store that takes orders and connects payment and shipping, instead of manual follow-up.
+Tags: Online payment, Shipping.
+
+### Business Management Systems
+Invoices, inventory and accounts in one system that fits how your company works.
+Tags: Inventory, Invoices.
+
+### WhatsApp & Facebook Automation
+Auto-replies, chatbots, and order and booking flows on WhatsApp Business and Messenger, so you answer customers at any hour, with handoff to your team when needed.
+Tags: WhatsApp, Messenger, Chatbot.
+
+---
+
+## 3. Process (From Idea to Launch in 4 Steps)
+
+1. **Discovery session**: We learn about your business and goals, then set scope and budget.
+2. **Design**: We show you the design before any code, for your approval.
+3. **Staged development**: You receive something you can try at the end of every stage.
+4. **Launch and support**: We launch the product and stay with you to fix any issue.
+
+---
+
+## 4. Selected Work
+
+- **Almuetasim (المعتصم)** — *Online store*: An online store selling water filters and water systems. (`Store`, `Web`)
+- **BookLnk** — *Booking platform*: Automated booking and appointment scheduling that connects service providers with clients, turning every booking into a seamless brand experience and every workflow into a growth engine. (`Booking`, `SaaS`)
+- **MIT CV** — *Job-seeker tool*: A CV builder that saves you a lot of effort and helps you invest your time and double your chances of getting a job. (`CV builder`, `Web`)
+
+---
+
+## 5. Frequently Asked Questions
+
+**Q: How is the project price decided?**
+A: After the discovery session we send a written offer with the scope, price and timeline.
+
+**Q: Can I start with a small version?**
+A: Yes. We start with the most important features and add the rest in stages, based on your budget.
+
+**Q: Can you automate replies to WhatsApp and Facebook customers?**
+A: Yes. We set up auto-replies, chatbots, and order and booking flows on WhatsApp Business and Messenger, handing the conversation to your team when needed.
+
+**Q: What happens after delivery?**
+A: We provide a support period after launch, and you can continue with us to maintain and develop the product.
+
+---
+
+## 6. Free Browser Tools for MENA Businesses
+
+All tools run 100% locally in the visitor's browser (no signup, no watermark, nothing uploaded to any server).
+
+- Hub: https://tijaratk.com/tools (AR: https://tijaratk.com/ar/tools)
+
+### 6.1 Payment Plan Offer Generator
+- URLs: https://tijaratk.com/tools/payment-plan | https://tijaratk.com/ar/tools/payment-plan
+- Audience: Real estate brokers and developers in MENA
+- Capabilities: Calculates down payment, installment amounts across monthly/quarterly/semi-annual/annual schedules, handover payments, and side-by-side comparison of two payment plans. Exports 1080×1350 PNG cards for WhatsApp/Instagram and A4 printable installment tables in Arabic or English.
+
+### 6.2 Delivery App Margin Calculator
+- URLs: https://tijaratk.com/tools/delivery-margin | https://tijaratk.com/ar/tools/delivery-margin
+- Audience: Restaurant and cloud-kitchen owners in MENA (presets for Egypt, KSA, UAE, Kuwait, Qatar, Bahrain, Oman, Jordan)
+- Capabilities: Compares per-order net profit and margin across direct orders vs. delivery aggregator apps (factoring VAT, food cost, packaging, commission %, promo discounts, ad fees, and VAT on platform fees), computes daily break-even order volume, and calculates the adjusted aggregator menu price required to hit a target margin.
+
+### 6.3 Promo & Listing Card Maker
+- URLs: https://tijaratk.com/tools/promo-card | https://tijaratk.com/ar/tools/promo-card
+- Audience: Cafes, restaurants, and real estate brokers
+- Capabilities: Generates high-resolution PNG promotional and property listing graphics in feed post (1080×1350) and story (1080×1920) formats with custom brand color, photo, logo, and Arabic/English layout.
+
+### 6.4 Compliance-Ready Real Estate Listing Card
+- URLs: https://tijaratk.com/tools/listing-compliance-card | https://tijaratk.com/ar/tools/listing-compliance-card
+- Audience: Real estate brokers advertising in Dubai (DLD/Trakheesi) and Saudi Arabia (REGA/FAL)
+- Capabilities: Validates required regulatory fields (permit/license numbers, QR URL, expiry date), embeds the official permit QR code into the exported listing graphic, warns on expired permits, and downloads an `.ics` calendar reminder 7 days before permit expiry.

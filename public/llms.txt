@@ -1,0 +1,51 @@
+# Tijaratk (تجارتك)
+
+> Tijaratk is a tech partner for small and medium businesses: websites, mobile apps, online stores, business management systems, and WhatsApp & Facebook automation. Free discovery session.
+
+Tijaratk is a tech partner for small and medium businesses. We design and build websites, mobile apps, online stores and business management systems, and automate customer conversations on WhatsApp and Facebook.
+
+We start by understanding your business before writing any code, deliver in short stages you can try, and stay with you after launch.
+
+## Documentation & Discovery
+- [Full site reference (Markdown)](https://tijaratk.com/llms-full.txt): complete single-file guide covering services, process, case studies, FAQ, and free browser tools.
+- [XML Sitemap](https://tijaratk.com/sitemap.xml): all English and Arabic canonical URLs with `hreflang` alternates.
+
+## Main Pages
+- [English](https://tijaratk.com/): main landing page in English (default)
+- [العربية](https://tijaratk.com/ar): main landing page in Arabic
+
+## Free Browser Tools (No Signup, No Watermark)
+- [Free Tools Hub (EN)](https://tijaratk.com/tools) | [العربية](https://tijaratk.com/ar/tools): free privacy-first browser tools for real estate brokers and restaurant owners in MENA.
+- [Payment Plan Offer Generator (EN)](https://tijaratk.com/tools/payment-plan) | [العربية](https://tijaratk.com/ar/tools/payment-plan): build shareable PNG payment-plan cards and printable installment schedules comparing two plans.
+- [Delivery App Margin Calculator (EN)](https://tijaratk.com/tools/delivery-margin) | [العربية](https://tijaratk.com/ar/tools/delivery-margin): calculate net profit per order across direct vs. aggregator delivery (commission, VAT, packaging) and the adjusted menu price to protect target margin.
+- [Promo & Listing Card Maker (EN)](https://tijaratk.com/tools/promo-card) | [العربية](https://tijaratk.com/ar/tools/promo-card): create branded post and story promo cards for cafes, restaurants, and real estate listings.
+- [Compliance-Ready Listing Card (EN)](https://tijaratk.com/tools/listing-compliance-card) | [العربية](https://tijaratk.com/ar/tools/listing-compliance-card): real estate listing cards with required Dubai (Trakheesi) or Saudi (REGA/FAL) permit details, QR code, and `.ics` expiry reminder.
+
+## Services
+- Websites and web platforms: Fast, secure company websites and platforms, ready for search engines.
+- Mobile apps: iOS and Android apps with a smooth experience that brings you closer to customers.
+- Online stores: A store that takes orders and connects payment and shipping, instead of manual follow-up.
+- Business management systems: Invoices, inventory and accounts in one system that fits how your company works.
+- WhatsApp & Facebook automation: Auto-replies, chatbots, and order and booking flows on WhatsApp Business and Messenger, so you answer customers at any hour.
+
+## How we work
+1. Discovery session: We learn about your business and goals, then set scope and budget.
+2. Design: We show you the design before any code, for your approval.
+3. Staged development: You receive something you can try at the end of every stage.
+4. Launch and support: We launch the product and stay with you to fix any issue.
+
+## Selected work
+- Almuetasim (Online store): An online store selling water filters and water systems.
+- BookLnk (Booking platform): Automated booking and appointment scheduling that connects service providers with clients, turning every booking into a seamless brand experience and every workflow into a growth engine.
+- MIT CV (Job-seeker tool): A CV builder that saves you a lot of effort and helps you invest your time and double your chances of getting a job.
+
+## FAQ
+- How is the project price decided? After the discovery session we send a written offer with the scope, price and timeline.
+- Can I start with a small version? Yes. We start with the most important features and add the rest in stages, based on your budget.
+- Can you automate replies to WhatsApp and Facebook customers? Yes. We set up auto-replies, chatbots, and order and booking flows on WhatsApp Business and Messenger, handing the conversation to your team when needed.
+- What happens after delivery? We provide a support period after launch, and you can continue with us to maintain and develop the product.
+
+## Contact
+- WhatsApp: +201037007345 (https://wa.me/201037007345)
+- Contact form: https://tijaratk.com/#contact
+- Market: small and medium businesses in MENA. Languages: Arabic, English.
