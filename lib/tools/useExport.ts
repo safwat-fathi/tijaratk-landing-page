@@ -3,6 +3,8 @@
 import { getFontEmbedCSS, toPng } from "html-to-image";
 import { RefObject, useCallback, useRef, useState } from "react";
 
+import { track } from "@/lib/analytics";
+
 const isSafari = () =>
   typeof navigator !== "undefined" &&
   /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
@@ -14,6 +16,7 @@ const isSafari = () =>
 export function useExport(
   ref: RefObject<HTMLElement | null>,
   filename: string,
+  trackTool = filename,
 ) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,8 +58,9 @@ export function useExport(
         a.download = `${filename}.png`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        track("tool_export_png", { tool: trackTool });
       }),
-    [run, filename],
+    [run, filename, trackTool],
   );
 
   /** Native share sheet (WhatsApp on phones); falls back to a download. */
@@ -72,8 +76,9 @@ export function useExport(
           a.download = file.name;
           a.click();
         }
+        track("tool_share_png", { tool: trackTool });
       }),
-    [run, filename],
+    [run, filename, trackTool],
   );
 
   return { busy, error, download, share };

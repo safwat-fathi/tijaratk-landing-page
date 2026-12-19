@@ -1,3 +1,4 @@
+import { recordEvent, type TrackEvent } from "./analytics-events";
 import { hasHoneypot, sendLead, validate } from "./contact";
 import { verifyTurnstile } from "./turnstile";
 
@@ -25,6 +26,7 @@ export async function processContactSubmission(
   body: unknown,
   ip = "",
   deliver = sendLead,
+  onTrack: (payload: TrackEvent) => Promise<void> = recordEvent,
 ): Promise<ContactResult> {
   if (hasHoneypot(body)) {
     return { status: 200, body: { ok: true } };
@@ -47,5 +49,10 @@ export async function processContactSubmission(
   }
 
   await deliver(v.lead);
+  const event =
+    v.lead.service === "tool-request"
+      ? "tool_request_submitted"
+      : "contact_submitted";
+  await onTrack({ event });
   return { status: 200, body: { ok: true } };
 }

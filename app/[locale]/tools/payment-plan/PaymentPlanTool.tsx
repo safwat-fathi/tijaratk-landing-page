@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { track } from "@/lib/analytics";
 import { addMonths, todayISO } from "@/lib/tools/calc/dates";
 import { Lang } from "@/lib/tools/calc/format";
 import { buildPlan, Frequency, pctOf } from "@/lib/tools/calc/paymentPlan";
@@ -65,7 +66,14 @@ export function PaymentPlanTool() {
   const [logo, setLogo] = useState<string | null>(null);
   const [agentPhoto, setAgentPhoto] = useState<string | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const exp = useExport(cardRef, "payment-plan-offer");
+  const interactedRef = useRef(false);
+  const exp = useExport(cardRef, "payment-plan-offer", "payment-plan");
+
+  const markInteracted = () => {
+    if (interactedRef.current) return;
+    interactedRef.current = true;
+    track("tool_first_interact", { tool: "payment-plan" });
+  };
 
   // Dates are never restored from storage: a stale contract date would silently skew every row.
   useEffect(() => setS((p) => ({ ...p, startDate: todayISO() })), [setS]);
@@ -73,9 +81,14 @@ export function PaymentPlanTool() {
   const set = <K extends keyof typeof defaults>(
     k: K,
     v: (typeof defaults)[K],
-  ) => setS((p) => ({ ...p, [k]: v }));
-  const setOpt = (k: "optA" | "optB", patch: Partial<Opt>) =>
+  ) => {
+    markInteracted();
+    setS((p) => ({ ...p, [k]: v }));
+  };
+  const setOpt = (k: "optA" | "optB", patch: Partial<Opt>) => {
+    markInteracted();
     setS((p) => ({ ...p, [k]: { ...p[k], ...patch } }));
+  };
 
   const data = useMemo<CardData | null>(() => {
     if (!s.startDate) return null;
@@ -290,7 +303,10 @@ export function PaymentPlanTool() {
                 />
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => {
+                    track("tool_print", { tool: "payment-plan" });
+                    window.print();
+                  }}
                   className="by-btn by-btn--secondary w-full"
                 >
                   {t("print")}

@@ -8,7 +8,7 @@ export default {
   "common.tryTijaratk": "Try Tijaratk",
   "common.language": "العربية",
   "common.privacyNote":
-    "Runs in your browser. Nothing you enter or upload leaves your device.",
+    "Runs in your browser. Nothing you enter or upload leaves your device — only anonymous action counts are recorded.",
   "common.download": "Download PNG",
   "common.share": "Share",
   "common.exporting": "Preparing…",

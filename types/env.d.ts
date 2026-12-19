@@ -3,6 +3,7 @@ declare global {
     interface ProcessEnv {
       NODE_ENV: "development" | "production" | "test";
       NEXT_PUBLIC_SITE_URL?: string;
+      NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN?: string;
       GOOGLE_SITE_VERIFICATION?: string;
       BREVO_API_KEY?: string;
       MAIL_FROM?: string;

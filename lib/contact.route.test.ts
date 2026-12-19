@@ -61,6 +61,7 @@ test("turnstile: rejects bot when secret key is set and turnstile token is missi
 test("turnstile: succeeds when turnstile verification succeeds", async () => {
   process.env.TURNSTILE_SECRET_KEY = "mock-secret-key";
   const deliver = mock.fn(async () => {});
+  const onTrack = mock.fn(async () => {});
   const originalFetch = globalThis.fetch;
   const mockFetch = mock.fn(async () => {
     return new Response(JSON.stringify({ success: true }), {
@@ -81,11 +82,16 @@ test("turnstile: succeeds when turnstile verification succeeds", async () => {
       },
       "",
       deliver,
+      onTrack,
     );
 
     assert.equal(result.status, 200);
     assert.deepEqual(result.body, { ok: true });
     assert.equal(deliver.mock.callCount(), 1);
+    assert.equal(onTrack.mock.callCount(), 1);
+    assert.deepEqual(onTrack.mock.calls[0]?.arguments, [
+      { event: "contact_submitted" },
+    ]);
   } finally {
     globalThis.fetch = originalFetch;
     delete process.env.TURNSTILE_SECRET_KEY;

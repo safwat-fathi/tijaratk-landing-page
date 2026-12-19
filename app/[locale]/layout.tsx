@@ -4,6 +4,7 @@ import "@/lib/bayan/bayan.css";
 import "@/lib/bayan/page.css";
 
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { ReactNode } from "react";
 
 import { bayanFontClasses } from "@/lib/bayan/fonts";
@@ -68,10 +69,20 @@ export default async function RootLayout({
 }>) {
   const { locale } = await params;
   const dir = locale === "ar" ? "rtl" : "ltr";
+  const cfToken = process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 
   return (
     <html lang={locale} dir={dir} data-theme="light" translate="no">
-      <body className={`by-root pg ${bayanFontClasses}`}>{children}</body>
+      <body className={`by-root pg ${bayanFontClasses}`}>
+        {children}
+        {process.env.NODE_ENV === "production" && cfToken && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            strategy="afterInteractive"
+            data-cf-beacon={JSON.stringify({ token: cfToken })}
+          />
+        )}
+      </body>
     </html>
   );
 }

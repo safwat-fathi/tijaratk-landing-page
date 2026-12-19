@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
+import { track } from "@/lib/analytics";
 import { currencyLabel, fmtNum } from "@/lib/tools/calc/format";
 import {
   computeMargins,
@@ -42,10 +43,17 @@ export function MarginTool() {
   const lang = useCurrentLocale();
   const [s, setS] = useStoredState("tool.margin.v1", defaults);
   const [copied, setCopied] = useState(false);
+  const interactedRef = useRef(false);
   const set = <K extends keyof typeof defaults>(
     k: K,
     v: (typeof defaults)[K],
-  ) => setS((p) => ({ ...p, [k]: v }));
+  ) => {
+    if (!interactedRef.current) {
+      interactedRef.current = true;
+      track("tool_first_interact", { tool: "delivery-margin" });
+    }
+    setS((p) => ({ ...p, [k]: v }));
+  };
 
   const input: MarginInput = { ...s };
   const r = computeMargins(input);
@@ -100,6 +108,7 @@ export function MarginTool() {
 
   const copy = async () => {
     await navigator.clipboard.writeText(summary);
+    track("tool_copy_summary", { tool: "delivery-margin" });
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };

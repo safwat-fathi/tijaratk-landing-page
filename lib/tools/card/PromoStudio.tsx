@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { track } from "@/lib/analytics";
 import { todayISO } from "@/lib/tools/calc/dates";
 import { fmtDate, Lang } from "@/lib/tools/calc/format";
 import { reminderIcs } from "@/lib/tools/calc/ics";
@@ -71,11 +72,23 @@ export function PromoStudio({
   const [logo, setLogo] = useState<string | null>(null);
   const [qr, setQr] = useState<string | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const exp = useExport(cardRef, compliance ? "listing-card" : "promo-card");
+  const interactedRef = useRef(false);
+  const trackTool = compliance ? "listing-compliance-card" : "promo-card";
+  const exp = useExport(
+    cardRef,
+    compliance ? "listing-card" : "promo-card",
+    trackTool,
+  );
   const set = <K extends keyof typeof defaults>(
     k: K,
     v: (typeof defaults)[K],
-  ) => setS((p) => ({ ...p, [k]: v }));
+  ) => {
+    if (!interactedRef.current) {
+      interactedRef.current = true;
+      track("tool_first_interact", { tool: trackTool });
+    }
+    setS((p) => ({ ...p, [k]: v }));
+  };
 
   const template = compliance ? "listing" : s.template;
   const data: PromoData = { ...s, template, photo, logo };
@@ -138,6 +151,7 @@ export function PromoStudio({
     a.download = "permit-reminder.ics";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    track("tool_download_ics", { tool: "listing-compliance-card" });
   };
 
   const key = compliance ? "compliance" : "promo";

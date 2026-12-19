@@ -8,7 +8,8 @@ const ar: Record<keyof typeof en, string> = {
   "common.tools": "أدوات مجانية",
   "common.tryTijaratk": "جرّب تجارتك",
   "common.language": "English",
-  "common.privacyNote": "تعمل على جهازك. لا يتم رفع أي بيانات أو صور.",
+  "common.privacyNote":
+    "تعمل على جهازك. لا يتم رفع أي بيانات أو صور — نسجّل فقط إحصاءات استخدام مجهولة.",
   "common.download": "تحميل PNG",
   "common.share": "مشاركة",
   "common.exporting": "جارٍ التحضير…",

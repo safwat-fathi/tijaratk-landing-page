@@ -1,3 +1,4 @@
+import { WhatsAppLink } from "@/lib/components/WhatsAppLink";
 import { type Copy, type Lang, WHATSAPP } from "@/lib/content";
 
 import { ContactForm } from "./ContactForm";
@@ -27,13 +28,11 @@ export function Contact({ t, lang }: Readonly<{ t: Copy; lang: Lang }>) {
             </svg>
             {t.whatsapp}{" "}
             {WHATSAPP ? (
-              <a
+              <WhatsAppLink
                 href={`https://wa.me/${WHATSAPP}`}
-                dir="ltr"
-                style={{ unicodeBidi: "isolate" }}
-              >
-                +{WHATSAPP}
-              </a>
+                label={`+${WHATSAPP}`}
+                source="contact"
+              />
             ) : (
               <span dir="ltr" style={{ unicodeBidi: "isolate" }}>
                 [01X XXXX XXXX]
