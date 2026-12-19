@@ -1,47 +1,77 @@
 import "../globals.css";
+import "@/lib/bayan/tokens.css";
+import "@/lib/bayan/bayan.css";
+import "@/lib/bayan/page.css";
 
 import type { Metadata, Viewport } from "next";
-import { Cairo, Inter } from "next/font/google";
 import { ReactNode } from "react";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
+import { bayanFontClasses } from "@/lib/bayan/fonts";
+import { getCopy, SITE, toLang } from "@/lib/site";
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "ar" }];
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const lang = toLang((await params).locale);
+  const t = getCopy(lang);
+  const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+
   return {
-    title: "Tijaratk - تجارتك",
-    description:
-      "Automatically tag, analyze, and understand your Facebook page interactions using advanced AI",
+    metadataBase: new URL(SITE),
+    title: t.pageTitle,
+    description: t.metaDescription,
+    alternates: {
+      types: {
+        "text/plain": `${SITE}/llms.txt`,
+      },
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+      },
+    },
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
+    ...(googleVerification
+      ? { verification: { google: googleVerification } }
+      : {}),
   };
 }
 
 export const viewport: Viewport = {
   initialScale: 1,
   width: "device-width",
+  themeColor: "#0e6b6b",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
-  params: { locale },
+  params,
 }: Readonly<{
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
   children: ReactNode;
 }>) {
+  const { locale } = await params;
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
     <html lang={locale} dir={dir} data-theme="light" translate="no">
-      <body
-        className={`${inter.variable} ${cairo.variable} ${
-          locale === "ar" ? "font-arabic" : "font-latin"
-        } bg-base-200`}
-      >
-        {children}
-      </body>
+      <body className={`by-root pg ${bayanFontClasses}`}>{children}</body>
     </html>
   );
 }

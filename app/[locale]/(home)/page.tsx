@@ -1,22 +1,38 @@
-import { CTA } from "@/app/[locale]/(home)/components/CTA";
-import { Features } from "@/app/[locale]/(home)/components/Features";
-import { Hero } from "@/app/[locale]/(home)/components/Hero";
-import { HowItWorks } from "@/app/[locale]/(home)/components/HowItWorks";
-import { Pricing } from "@/lib/components/Pricing";
+import { Footer } from "@/lib/components/Footer";
+import { Navbar } from "@/lib/components/Navbar";
+import { getCopy, toLang } from "@/lib/site";
 
-import { FinalCTA } from "./components/FinalCTA";
+import { About } from "./components/About";
+import { Contact } from "./components/Contact";
+import { Faq } from "./components/Faq";
+import { Hero } from "./components/Hero";
+import { JsonLd } from "./components/JsonLd";
+import { Process } from "./components/Process";
+import { Services } from "./components/Services";
+import { Work } from "./components/Work";
 
-const Home = () => {
+export default async function Home({
+  params,
+}: Readonly<{
+  params: Promise<{ locale: string }>;
+}>) {
+  const lang = toLang((await params).locale);
+  const t = getCopy(lang);
+
   return (
-    <div className="min-h-screen">
-      <Hero />
-      <Features />
-      <HowItWorks />
-      <CTA />
-      <Pricing />
-      <FinalCTA />
-    </div>
+    <>
+      <JsonLd lang={lang} t={t} />
+      <Navbar t={t} lang={lang} />
+      <main>
+        <Hero t={t} />
+        <About t={t} />
+        <Services t={t} />
+        <Process t={t} />
+        <Work t={t} />
+        <Faq t={t} />
+        <Contact t={t} lang={lang} />
+      </main>
+      <Footer t={t} lang={lang} />
+    </>
   );
-};
-
-export default Home;
+}
