@@ -3,8 +3,6 @@
 # dependencies
 /node_modules
 
-.yarn/install-state.gz
-
 # next.js
 /.next/
 /out/
@@ -17,13 +15,16 @@
 *.pem
 
 # debug
+pnpm-debug.log*
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
 # local env files
 .env
 .env.local
+.env.*.local
+
+# contact form lead fallback
+/data
 
 # typescript
 *.tsbuildinfo

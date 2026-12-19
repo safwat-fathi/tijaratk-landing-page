@@ -17,11 +17,17 @@ jobs:
         with:
           node-version: 20.18.3
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Install Dependencies
-        run: npm install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
 
       - name: Build Project
-        run: npm run build
+        run: pnpm run build
 
       - name: Deploy to DigitalOcean via SSH
         uses: appleboy/ssh-action@master
@@ -35,6 +41,6 @@ jobs:
             nvm use node
             cd tijaratk-landing-page
             git pull origin main
-            npm install
-            npm run build
-            pm2 restart landing-page || pm2 start "yarn start" --name "landing-page"
+            pnpm install --frozen-lockfile
+            pnpm run build
+            pm2 restart landing-page || pm2 start "pnpm start" --name "landing-page"

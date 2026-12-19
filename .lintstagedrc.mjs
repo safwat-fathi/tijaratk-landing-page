@@ -1,15 +1,15 @@
 /** @type {import('lint-staged').Config} */
 const config = {
   // this will check Typescript files
-  "**/*.(ts|tsx)": () => "yarn tsc --noEmit",
+  "**/*.(ts|tsx)": () => "pnpm exec tsc --noEmit",
   // This will lint and format TypeScript and JavaScript files
   "**/*.(ts|tsx|js)": (filenames) => [
-    `yarn eslint --fix ${filenames.join(" ")}`,
-    `yarn prettier --write ${filenames.join(" ")}`,
+    `pnpm exec eslint --fix ${filenames.join(" ")}`,
+    `pnpm exec prettier --write ${filenames.join(" ")}`,
   ],
   // this will Format MarkDown and JSON
   "**/*.(md|json)": (filenames) =>
-    `yarn prettier --write ${filenames.join(" ")}`,
+    `pnpm exec prettier --write ${filenames.join(" ")}`,
 };
 
 export default config;

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 // URL is the only source of truth for the locale (crawlable, shareable).
 // English is unprefixed so existing URLs (/, /privacy-policy) never change.
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
   const { pathname } = url;
 
