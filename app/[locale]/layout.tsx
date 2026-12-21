@@ -10,6 +10,9 @@ import { ReactNode } from "react";
 import { bayanFontClasses } from "@/lib/bayan/fonts";
 import { getCopy, SITE, toLang } from "@/lib/site";
 
+// Unknown locales (e.g. /.env, /admin.php from scanners) 404 instead of rendering the homepage.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "ar" }];
 }
